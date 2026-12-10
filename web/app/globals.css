@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/* VeriClaim · "the case file". Tokens become Tailwind utilities (bg-paper, text-ink-2, text-h1, font-mono…). */
+@theme {
+  --color-paper: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-surface-2: #efece5;
+  --color-ink: #15171b;
+  --color-ink-2: #4a4f57;
+  --color-ink-3: #6e737b;
+  --color-rule: #dcd7cc;
+  --color-rule-strong: #c3bcae;
+  --color-accent: #24477a;
+  --color-accent-soft: #e3eaf4;
+  --color-auto: #1d6b45;
+  --color-auto-soft: #e2f0e8;
+  --color-human: #9a5b00;
+  --color-human-soft: #f7ecd9;
+  --color-fraud: #a8231a;
+  --color-fraud-soft: #f6e1de;
+  --color-dark-band: #15171b;
+  --color-on-dark: #f6f4ef;
+  --color-on-dark-2: #a9aeb6;
+
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-display: clamp(2.5rem, 4.5vw + 1rem, 4rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 600;
+  --text-h1: clamp(2rem, 3vw + 1rem, 3rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 600;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 600;
+  --text-lede: 1.1875rem;
+  --text-lede--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: 1.4;
+  --text-mono-sm--font-weight: 500;
+  --text-statement: clamp(2rem, 4vw + 1rem, 3.75rem);
+  --text-statement--line-height: 1.15;
+  --text-statement--letter-spacing: -0.02em;
+  --text-statement--font-weight: 500;
+
+  --ease-quiet: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-padding-top: 88px; }
+  body { @apply bg-paper font-sans text-body text-ink antialiased; }
+  .font-mono, code { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .dark-band :focus-visible { outline-color: var(--color-on-dark); }
+  [tabindex='-1']:focus { outline: none; }
+  ::selection { background: var(--color-accent-soft); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@layer components {
+  .wrap { margin-inline: auto; width: 100%; max-width: 1200px; padding-inline: 20px; }
+  @media (width >= 48rem) { .wrap { padding-inline: 32px; } }
+  @media (width >= 64rem) { .wrap { padding-inline: 40px; } }
+
+  .dark-band { background: var(--color-dark-band); color: var(--color-on-dark); }
+
+  /* receipt: decorative perforation and dotted leaders */
+  .perforated::before {
+    content: ''; position: absolute; inset: -5px 0 auto; height: 10px;
+    background: radial-gradient(circle at 6px 5px, var(--color-paper) 4px, transparent 4.5px) repeat-x 0 0 / 12px 10px;
+  }
+  .leader { flex: 1; margin-inline: 8px; border-bottom: 1px dotted var(--color-rule-strong); transform: translateY(-4px); }
+
+  /* evidence card highlight after a chip jumps to it */
+  .flash { animation: flash 1.2s var(--ease-quiet) 1; }
+}
+
+@keyframes flash { from { background-color: var(--color-accent-soft); } to { background-color: var(--color-surface); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+@utility fade-up { animation: fade-up 400ms var(--ease-quiet) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

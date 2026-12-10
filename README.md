@@ -100,6 +100,24 @@ aux preuves structurees. Le score de risque est un indicateur heuristique.
 Le moteur lit le devis texte fourni. L'analyse photo est un endpoint complementaire.
 Voir le [contrat API](contracts/claims-api.md) pour integrer le frontend.
 
+## Interface web (Next.js)
+
+L'interface vit dans [web/](web/). Avec l'API demarree sur le port 8000 :
+
+```sh
+cd web
+npm install
+npm run dev        # http://localhost:3000
+npm test           # validation du contrat d'analyse
+```
+
+Pages : accueil, file des dossiers (`/claims`), analyse d'un dossier
+(`/claims/CLM-SYN-001`), regles de decision (`/how-it-works`), clauses
+(`/policy`) et mesures (`/results`). Les composants serveur appellent l'API
+directement ; le navigateur passe par la reecriture `/api/*` de Next.js pour
+l'envoi de photo. Les pages Politique et Resultats lisent les fichiers du depot.
+Variable optionnelle : `VERICLAIM_API_URL` (par defaut `http://127.0.0.1:8000`).
+
 Pour vérifier les cinq dossiers, les citations, la franchise et les erreurs de vision :
 
 ```sh
