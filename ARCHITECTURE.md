@@ -23,13 +23,52 @@ Ouvrir les citations pour comparer le formulaire, le devis et la clause appliqu�
 
 La route photo appelle Gemma 4 via Ollama sur demande. Elle vérifie la structure et les coordonnées des observations avant affichage. Le flux principal fonctionne sans serveur d’inférence. Les observations photo restent indépendantes de la décision. Les fichiers SVG du kit servent d’illustrations.
 
+## Plan d’intégration de la vision pour la démo
+
+**Modèle retenu.** VehiDE YOLOv8-seg, avec le checkpoint local
+`data/vehide/models/vehide-yolov8-best.pt`, une taille d’inférence de 640 px
+et un seuil de confiance de 0,25. Le modèle a obtenu le meilleur F1 observé
+sur les 200 photos et la latence CPU la plus faible des sept modèles.
+Le [benchmark et ses limites](data/vehide/README.md#benchmark-de-localisation-sur-200-photos)
+détaillent ce choix. L’intégration dans l’API reste à faire.
+
+1. **Brancher le détecteur dans l’API.** Ajouter un adaptateur Ultralytics
+   avec des dépendances de vision optionnelles et un chemin de checkpoint
+   configurable. Charger le modèle une fois par processus sur CPU. Utiliser
+   YOLOv8-seg comme détecteur par défaut de la démo et garder Ollama
+   sélectionnable pour les essais. Renvoyer le `503 vision_unavailable`
+   prévu au contrat si le modèle sélectionné est indisponible.
+2. **Convertir les détections en preuves photo.** Réutiliser la validation
+   JPEG/PNG et la correction d’orientation. Convertir les rectangles en
+   coordonnées 0–1000 relatives à la photo redressée et conserver la
+   confiance du modèle. Utiliser une valeur explicite comme `unknown` pour
+   `vehicle_part`, car le détecteur identifie des dégâts sans classifier les
+   pièces. Le [contrat API](contracts/claims-api.md#supplemental-photo-analysis) sert de
+   référence pour l’intégration frontend. Le frontend affiche les cadres
+   et la classe détectée, puis indique « Aucun dommage détecté » lorsque la
+   liste est vide. Le gestionnaire peut consulter ces observations à côté
+   du dossier. La décision, la franchise et le routage suivent les règles
+   du moteur de sinistres.
+3. **Valider le parcours de démo.** Couvrir par des tests le mappage des
+   classes et des coordonnées, les photos invalides, le modèle indisponible
+   et l’indépendance du calcul de couverture. Rejouer les cinq dossiers,
+   puis tester une photo avec détection et une réponse vide via le vrai
+   endpoint et l’interface. Mesurer la latence à froid et à chaud de la
+   requête HTTP complète.
+4. **Mesurer la généralisation avant un pilote.** Constituer un lot annoté
+   indépendant des données de développement, avec des bosses et rayures
+   discrètes ainsi que des véhicules intacts. Fixer le seuil avant
+   l’évaluation finale. Rapporter les résultats par type de dommage et
+   le taux de faux signalements sur véhicules intacts.
+
 ## Mesures et limites
 
 Les quatre cas de développement reproduisent les quatre décisions et routages attendus.
 Les tests vérifient les clauses requises, le calcul avec une franchise modifiée,
 la suppression du devis et le rejet d’une citation absente. Le dossier autonome
 sert à vérifier la compatibilité du format. La suite utilise des réponses simulées
-pour tester la vision. La précision sur des photos VehiDE reste à mesurer.
+pour tester la route photo. Le benchmark VehiDE mesure séparément la
+localisation des dégâts [sur 200 photos](data/vehide/README.md#benchmark-de-localisation-sur-200-photos).
 
 Sur cette machine, 100 requêtes séquentielles via FastAPI TestClient ont pris
 1,809 ms en moyenne et 3,973 ms au 95e percentile selon le [rapport](results/evaluation.json). Protocole sous Python 3.14 :

@@ -84,6 +84,8 @@ Chaque equipe doit verifier la licence des jeux de donnees externes utilises et 
 Depuis la racine du depot, avec Python 3.10 ou plus recent :
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m uvicorn vericlaim.api:app --reload
 ```
@@ -103,7 +105,7 @@ Voir le [contrat API](contracts/claims-api.md) pour integrer le frontend.
 Pour vérifier les cinq dossiers, les citations, la franchise et les erreurs de vision :
 
 ```sh
-python -m unittest discover -s tests
+python -m unittest discover -s tests -v
 ```
 
 ## Évaluation reproductible
@@ -128,6 +130,10 @@ est omise. Une photo sans annotation permet uniquement de mesurer la latence.
 
 ## Analyse photo locale
 
+La route actuelle utilise Gemma 4 via Ollama. Le modèle retenu pour la démo
+est VehiDE YOLOv8-seg. Voir le [plan d’intégration](ARCHITECTURE.md#plan-dintégration-de-la-vision-pour-la-démo)
+et le [benchmark de sélection](data/vehide/README.md#benchmark-de-localisation-sur-200-photos).
+
 Installer Ollama, demarrer son service local et telecharger le modele :
 ```sh
 ollama pull gemma4:e4b
@@ -142,4 +148,5 @@ curl --fail-with-body -H 'Content-Type: image/jpeg' --data-binary @photo.jpg \
 L'API retourne les observations du modele comme preuves image, avec les zones
 estimees et la latence. Ces observations sont complementaires et le calcul de
 couverture conserve ses regles deterministes. Les scores sont donnes par le
-modele et ne sont pas calibres. La qualite de detection sur VehiDE reste a mesurer.
+modele et ne sont pas calibres. Le [guide VehiDE](data/vehide/README.md)
+explique aussi comment générer la galerie et évaluer une sélection de photos.
