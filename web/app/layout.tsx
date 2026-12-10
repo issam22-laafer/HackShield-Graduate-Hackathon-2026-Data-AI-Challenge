@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist_Mono, Inter, Unbounded } from 'next/font/google';
 import { IconSprite } from '@/components/ui/Icon';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import './globals.css';
 
-const sans = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-geist' });
+const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 const mono = Geist_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-geist-mono' });
+const logo = Unbounded({ subsets: ['latin'], weight: ['600'], display: 'swap', variable: '--font-unbounded' });
 
 export const metadata: Metadata = {
   title: { default: 'VeriClaim · Auto claim triage that cites every decision', template: '%s · VeriClaim' },
@@ -21,7 +22,7 @@ export const viewport: Viewport = { themeColor: '#08090A', colorScheme: 'dark' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${logo.variable}`}>
       <body>
         <IconSprite />
         <a

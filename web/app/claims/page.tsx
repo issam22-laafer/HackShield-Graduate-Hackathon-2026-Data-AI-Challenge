@@ -24,7 +24,7 @@ export default async function ClaimsPage() {
           {ROUTES.map((route) => (
             <div key={route} className="flex flex-col gap-4 p-6">
               <dt><RoutePill route={route} /></dt>
-              <dd className="font-mono text-[2.5rem] font-semibold leading-none">{queue.filter((q) => q.analysis.route === route).length}</dd>
+              <dd className="text-[2.5rem] leading-none font-[590] tracking-[-0.02em]">{queue.filter((q) => q.analysis.route === route).length}</dd>
             </div>
           ))}
         </dl>

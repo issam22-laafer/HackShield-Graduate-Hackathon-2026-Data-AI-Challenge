@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/ui/Icon';
-import { Callout, PageHeader, StatTile } from '@/components/ui/Blocks';
+import { Callout, PageHeader } from '@/components/ui/Blocks';
+import { SectionHeading } from '@/components/landing/Blocks';
 import { PassPill } from '@/components/ui/Pills';
 import { getEvaluation } from '@/features/results/evaluation';
 
@@ -44,26 +45,31 @@ export default async function ResultsPage() {
         lede="The regression run behind the numbers on the home page, read straight from results/evaluation.json."
       />
 
-      <section aria-label="Headline figures" className="dark-band py-16 md:py-24">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
-          <dl className="grid grid-cols-2 gap-8 lg:col-span-8">
-            <StatTile dark label="Cases with the expected decision and route" value={`${casesOk}/${cases.length}`} />
-            <StatTile dark label="Edge cases handled" value={`${pertOk}/${perturbations.length}`} />
-            <StatTile dark label="Mean time per analysis" value={`${api.mean_ms.toFixed(1)} ms`} hint={`${api.requests} in-process requests`} />
-            <StatTile dark label="95th percentile" value={`${api.p95_ms.toFixed(1)} ms`} hint={`${api.failures} failures`} />
-          </dl>
-          <div className="lg:col-span-4">
-            <Callout tone="dark" icon="danger-triangle" title="What these numbers do not show">
-              They are regression checks on the bundled synthetic cases, not accuracy on independent claims. Timing excludes the network and the
-              photo model{ev.vision === null ? ', which was not timed in this run' : ''}. Damage detection on VehiDE photos is not measured yet.
-            </Callout>
-          </div>
+      <section aria-label="Headline figures" className="wrap pb-24 md:pb-32">
+        <dl className="grid grid-cols-2 gap-y-10 border-t border-rule pt-10 md:grid-cols-4">
+          {[
+            { label: 'Cases with the expected decision and route', value: `${casesOk}/${cases.length}` },
+            { label: 'Edge cases handled', value: `${pertOk}/${perturbations.length}` },
+            { label: `Mean time per analysis, ${api.requests} in-process requests`, value: `${api.mean_ms.toFixed(1)} ms` },
+            { label: `95th percentile, ${api.failures} failures`, value: `${api.p95_ms.toFixed(1)} ms` },
+          ].map((f) => (
+            <div key={f.label} className="flex flex-col-reverse justify-end gap-2 pr-6">
+              <dt className="text-small text-ink-3">{f.label}</dt>
+              <dd className="text-[2.5rem] leading-none font-[590] tracking-[-0.02em]">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-12 max-w-3xl">
+          <Callout tone="dark" icon="danger-triangle" title="What these numbers do not show">
+            They are regression checks on the bundled synthetic cases, not accuracy on independent claims. Timing excludes the network and the
+            photo model{ev.vision === null ? ', which was not timed in this run' : ''}. Damage detection on VehiDE photos is not measured yet.
+          </Callout>
         </div>
       </section>
 
-      <section aria-labelledby="cases-title" className="wrap py-16 md:py-24">
-        <h2 id="cases-title" className="text-h2">Each case, each check</h2>
-        <p className="mt-3 mb-8 text-ink-2">Under Python {ev.python}. Payout is checked only where a payout is expected.</p>
+      <section aria-labelledby="cases-title" className="wrap border-t border-rule py-24 md:py-32">
+        <SectionHeading id="cases-title" title="Each case, each check." sub={`Under Python ${ev.python}.`} />
+        <p className="mt-4 mb-10 text-ink-2">Payout is checked only where a payout is expected.</p>
         <div className="relative overflow-x-auto rounded-xl border border-rule bg-surface">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead className="bg-surface-2 text-small text-ink-2">
@@ -86,9 +92,9 @@ export default async function ResultsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="pert-title" className="wrap pb-16 md:pb-24">
-        <h2 id="pert-title" className="text-h2">Edge cases derived from the first claim</h2>
-        <p className="mt-3 mb-8 max-w-[68ch] text-ink-2">Each case changes one thing about CLM-SYN-001 and checks the arbiter routes it with no payout.</p>
+      <section aria-labelledby="pert-title" className="wrap border-t border-rule py-24 md:py-32">
+        <SectionHeading id="pert-title" title="Edge cases from the first claim." sub="One change each, no payout expected." />
+        <p className="mt-4 mb-10 max-w-[68ch] text-ink-2">Each case changes one thing about CLM-SYN-001 and checks the arbiter routes it with no payout.</p>
         <div className="relative overflow-x-auto rounded-xl border border-rule bg-surface">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead className="bg-surface-2 text-small text-ink-2">

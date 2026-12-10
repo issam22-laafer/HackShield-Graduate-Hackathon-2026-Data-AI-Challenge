@@ -17,7 +17,7 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
-        <p className="text-small text-ink-3">Type: Geist, Geist Mono · Icons: Solar via Iconify (CC BY 4.0)</p>
+        <p className="text-small text-ink-3">Type: Inter, Geist Mono · Icons: Solar via Iconify (CC BY 4.0)</p>
       </div>
     </footer>
   );

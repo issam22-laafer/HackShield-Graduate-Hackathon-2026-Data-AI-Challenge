@@ -17,7 +17,7 @@ export function Terminal({ commands }: { commands: { cmd: string; label: string 
   }
 
   return (
-    <div className="dark-band overflow-hidden rounded-lg font-mono text-[0.875rem]">
+    <div className="overflow-hidden rounded-xl border border-rule bg-surface font-mono text-[0.875rem]">
       <div className="flex items-center gap-2 border-b border-white/12 px-4 py-3">
         {[0, 1, 2].map((i) => <span key={i} aria-hidden="true" className="size-2 rounded-full bg-[#3a3e45]" />)}
         <span className="ml-2 text-mono-sm text-on-dark-2">Terminal</span>

@@ -23,23 +23,12 @@ export function Skeleton({ className }: { className: string }) {
   return <div aria-hidden="true" className={cx('rounded-lg bg-surface-2 motion-safe:animate-pulse', className)} />;
 }
 
-export function StatTile({ label, value, hint, dark = false, children }: { label: React.ReactNode; value: React.ReactNode; hint?: string; dark?: boolean; children?: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-2">
-      <dt className={cx('text-small', dark ? 'text-on-dark-2' : 'text-ink-2')}>{label}</dt>
-      <dd className="font-mono text-[2.5rem] font-semibold leading-none">{value}</dd>
-      {hint ? <p className={cx('text-small', dark ? 'text-on-dark-2' : 'text-ink-3')}>{hint}</p> : null}
-      {children}
-    </div>
-  );
-}
-
 export function PageHeader({ eyebrow, title, lede }: { eyebrow?: React.ReactNode; title: string; lede?: React.ReactNode }) {
   return (
-    <header className="wrap flex flex-col gap-4 pt-16 pb-12 md:pt-24">
+    <header className="wrap flex flex-col gap-5 pt-20 pb-12 md:pt-32 md:pb-16">
       {eyebrow}
       <h1 className="text-h1">{title}</h1>
-      {lede ? <p className="max-w-[60ch] text-lede text-ink-2">{lede}</p> : null}
+      {lede ? <p className="max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-2 text-pretty">{lede}</p> : null}
     </header>
   );
 }

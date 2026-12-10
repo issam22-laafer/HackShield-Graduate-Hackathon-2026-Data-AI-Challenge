@@ -8,7 +8,7 @@
   --color-surface-2: #17181c;   /* raised: headers, hover, skeleton */
   --color-surface-3: #1f2026;   /* pressed / selected */
   --color-ink: #f7f8f8;
-  --color-ink-2: #a3a8b0;
+  --color-ink-2: #8a8f98;
   --color-ink-3: #7d828a;       /* AA on ground */
   --color-rule: rgb(255 255 255 / 0.07);
   --color-rule-strong: rgb(255 255 255 / 0.14);
@@ -22,26 +22,27 @@
   --color-fraud-soft: rgb(242 85 90 / 0.12);
   --color-dark-band: #0d0e10;
   --color-on-dark: #f7f8f8;
-  --color-on-dark-2: #a3a8b0;
+  --color-on-dark-2: #8a8f98;
 
-  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-logo: var(--font-unbounded), var(--font-inter), sans-serif;
 
-  --text-display: clamp(2.75rem, 5vw + 1rem, 4.75rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
-  --text-display--font-weight: 600;
+  --text-display: clamp(2.5rem, 3.2vw + 1.25rem, 3.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.024em;
+  --text-display--font-weight: 590;
   --text-h1: clamp(2rem, 3vw + 1rem, 3rem);
   --text-h1--line-height: 1.1;
-  --text-h1--letter-spacing: -0.03em;
-  --text-h1--font-weight: 600;
-  --text-h2: 1.75rem;
-  --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.02em;
-  --text-h2--font-weight: 600;
+  --text-h1--letter-spacing: -0.022em;
+  --text-h1--font-weight: 590;
+  --text-h2: clamp(1.75rem, 1.4vw + 1.2rem, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.022em;
+  --text-h2--font-weight: 590;
   --text-h3: 1.125rem;
   --text-h3--line-height: 1.35;
-  --text-h3--font-weight: 600;
+  --text-h3--font-weight: 590;
   --text-lede: 1.1875rem;
   --text-lede--line-height: 1.55;
   --text-body: 1rem;
@@ -82,7 +83,27 @@
   /* hero only: a faint ledger-blue light at the top edge, under 8% (Linear recipe) */
   .hero-light { background: radial-gradient(60% 50% at 50% 0%, rgb(142 174 224 / 0.07), transparent 70%); }
   /* product frame fades into the ground at its bottom edge */
-  .fade-bottom { mask-image: linear-gradient(to bottom, #000 88%, transparent); }
+  .fade-bottom { mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+  /* feature-cell visuals dissolve into the panel, like product fragments */
+  .fade-visual { mask-image: linear-gradient(to bottom, #000 45%, transparent 92%); }
+
+  /* hero stage: a ledger-blue spotlight from above over faint ledger rules, both fading out */
+  .hero-stage { position: relative; isolation: isolate; }
+  .hero-stage::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgb(255 255 255 / 0.09), transparent 70%),
+      radial-gradient(ellipse 85% 60% at 50% 0%, rgb(142 174 224 / 0.22), transparent 72%);
+  }
+  .hero-stage::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 40px);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 18%, #000 25%, transparent 75%);
+  }
+  /* the product view's lit top edge */
+  .horizon { box-shadow: 0 -1px 0 rgb(255 255 255 / 0.28), 0 -32px 96px -16px rgb(142 174 224 / 0.5); }
+  /* one entrance: the product view tilts up into place */
+  .tilt-in { transform-origin: 50% 0; animation: tilt-in 1.4s var(--ease-quiet) 0.2s both; }
 
   /* dotted leader between a label and its amount */
   .leader { flex: 1; margin-inline: 8px; border-bottom: 1px dotted var(--color-rule-strong); transform: translateY(-4px); }
@@ -93,6 +114,7 @@
 
 @keyframes flash { from { background-color: var(--color-accent-soft); } to { background-color: var(--color-surface); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tilt-in { from { opacity: 0; transform: perspective(1800px) rotateX(24deg) translateY(32px) scale(0.94); } }
 @utility fade-up { animation: fade-up 400ms var(--ease-quiet) both; }
 
 @media (prefers-reduced-motion: reduce) {

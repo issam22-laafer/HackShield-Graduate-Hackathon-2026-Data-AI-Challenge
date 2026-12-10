@@ -11,7 +11,8 @@ const ROUTE_DOT: Record<Route, string> = {
 };
 
 // Status labels, not badges: a coloured dot for scanning, plain text for meaning (colour never carries it alone).
-const label = 'inline-flex items-center gap-2 whitespace-nowrap text-small font-medium text-ink';
+const base = 'inline-flex items-center gap-2 whitespace-nowrap text-small font-medium';
+const label = `${base} text-ink`;
 
 export function RoutePill({ route }: { route: Route }) {
   return (
@@ -35,7 +36,7 @@ export function DecisionPill({ decision }: { decision: Decision }) {
 
 export function PassPill({ pass }: { pass: boolean }) {
   return (
-    <span className={cx(label, pass ? 'text-auto' : 'text-fraud')}>
+    <span className={cx(base, pass ? 'text-auto' : 'text-fraud')}>
       <Icon name={pass ? 'check-circle' : 'close-circle'} className="size-4" />
       {pass ? 'Pass' : 'Fail'}
     </span>
