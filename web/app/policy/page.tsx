@@ -41,9 +41,9 @@ export default async function PolicyPage() {
         <div className="lg:col-span-2">
           <ClauseIndex codes={clauses.map((c) => c.code)} />
         </div>
-        <ol className="flex max-w-[760px] flex-col gap-4 lg:col-span-10">
+        <ol className="max-w-[760px] divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-surface lg:col-span-10">
           {clauses.map((c) => (
-            <li key={c.code} id={c.code.toLowerCase()} className="flex scroll-mt-24 flex-col gap-3 rounded-lg border border-rule bg-surface p-6">
+            <li key={c.code} id={c.code.toLowerCase()} className="flex scroll-mt-24 flex-col gap-3 p-6">
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-mono-sm text-ink-3">{c.code}</span>
                 <h2 className="text-h3">{c.title}</h2>

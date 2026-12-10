@@ -6,8 +6,8 @@ export function Callout({ tone, icon, title, children }: { tone: 'human' | 'dark
     <div
       role={tone === 'human' ? 'alert' : undefined}
       className={cx(
-        'flex gap-3 border-l-[3px] p-4',
-        tone === 'human' ? 'rounded-r-lg border-human bg-human-soft text-ink' : 'rounded-r-lg border-on-dark bg-white/5 text-on-dark',
+        'flex gap-3 rounded-xl border p-4',
+        tone === 'human' ? 'border-rule-strong bg-surface text-ink' : 'border-white/10 bg-white/[0.03] text-on-dark',
       )}
     >
       <Icon name={icon} className={cx('mt-0.5 size-5', tone === 'human' ? 'text-human' : 'text-on-dark-2')} />

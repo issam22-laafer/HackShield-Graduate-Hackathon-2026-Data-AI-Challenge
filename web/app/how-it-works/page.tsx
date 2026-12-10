@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Fragment } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/Blocks';
 import { RoutePill } from '@/components/ui/Pills';
@@ -36,22 +35,16 @@ export default function HowItWorksPage() {
       />
 
       <section aria-label="Pipeline" className="wrap pb-16 md:pb-24">
-        <ol className="flex flex-col items-stretch lg:flex-row lg:items-center">
+        <ol className="grid divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-surface lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {STEPS.map((s, i) => (
-            <Fragment key={s.n}>
-              {i > 0 && (
-                <li aria-hidden="true" className="flex items-center justify-center py-2 text-ink-3 lg:flex-1 lg:px-2 lg:py-0">
-                  <span className="hidden h-px flex-1 bg-rule lg:block" />
-                  <Icon name="arrow-right" className="size-5 rotate-90 lg:rotate-0" />
-                  <span className="hidden h-px flex-1 bg-rule lg:block" />
-                </li>
-              )}
-              <li className="flex flex-col gap-2 rounded-lg border border-rule bg-surface p-6 lg:w-[30%] lg:shrink-0">
+            <li key={s.n} className="flex flex-col gap-2 p-6">
+              <div className="flex items-center justify-between">
                 <span className="font-mono text-mono-sm text-ink-3">{s.n}</span>
-                <h2 className="text-h3">{s.title}</h2>
-                <p className="text-small text-ink-2">{s.body}</p>
-              </li>
-            </Fragment>
+                {i < STEPS.length - 1 && <Icon name="arrow-right" className="size-4 rotate-90 text-ink-3 lg:rotate-0" />}
+              </div>
+              <h2 className="text-h3">{s.title}</h2>
+              <p className="text-small text-ink-2">{s.body}</p>
+            </li>
           ))}
         </ol>
       </section>

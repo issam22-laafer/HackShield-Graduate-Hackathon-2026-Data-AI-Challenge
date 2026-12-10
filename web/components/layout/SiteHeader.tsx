@@ -78,7 +78,7 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header ref={headerRef} className={cx('sticky top-0 z-40 h-16 border-b bg-paper/92 transition-colors duration-150', scrolled || open ? 'border-rule' : 'border-transparent')}>
+    <header ref={headerRef} className={cx('sticky top-0 z-40 h-16 border-b bg-paper/80 backdrop-blur-md transition-colors duration-150', scrolled || open ? 'border-rule' : 'border-transparent')}>
       <div className="wrap flex h-full items-center gap-6">
         <Logo />
         <nav aria-label="Main" className="ml-auto hidden md:flex">

@@ -4,20 +4,20 @@ import { cx } from '@/lib/ui';
 import { DECISION_META, ROUTE_META } from '@/features/claims/labels';
 import type { Decision, Route } from '@/features/claims/types';
 
-const ROUTE_TONE: Record<Route, string> = {
-  automatic: 'bg-auto-soft text-auto',
-  human_review: 'bg-human-soft text-human',
-  fraud_review: 'bg-fraud-soft text-fraud',
+const ROUTE_DOT: Record<Route, string> = {
+  automatic: 'bg-auto',
+  human_review: 'bg-human',
+  fraud_review: 'bg-fraud',
 };
 
-const pill = 'inline-flex h-[26px] items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 font-mono text-mono-sm';
+// Status labels, not badges: a coloured dot for scanning, plain text for meaning (colour never carries it alone).
+const label = 'inline-flex items-center gap-2 whitespace-nowrap text-small font-medium text-ink';
 
 export function RoutePill({ route }: { route: Route }) {
-  const m = ROUTE_META[route];
   return (
-    <span className={cx(pill, ROUTE_TONE[route])}>
-      <Icon name={m.icon} className="size-4" />
-      {m.label}
+    <span className={label}>
+      <span aria-hidden="true" className={cx('size-2 rounded-full', ROUTE_DOT[route])} />
+      {ROUTE_META[route].label}
     </span>
   );
 }
@@ -26,8 +26,8 @@ export function RoutePill({ route }: { route: Route }) {
 export function DecisionPill({ decision }: { decision: Decision }) {
   const m = DECISION_META[decision];
   return (
-    <span className={cx(pill, 'border border-rule-strong bg-surface text-ink')}>
-      <Icon name={m.icon} className="size-4" />
+    <span className={label}>
+      <Icon name={m.icon} className="size-4 text-ink-3" />
       {m.label}
     </span>
   );
@@ -35,7 +35,7 @@ export function DecisionPill({ decision }: { decision: Decision }) {
 
 export function PassPill({ pass }: { pass: boolean }) {
   return (
-    <span className={cx(pill, pass ? 'bg-auto-soft text-auto' : 'bg-fraud-soft text-fraud')}>
+    <span className={cx(label, pass ? 'text-auto' : 'text-fraud')}>
       <Icon name={pass ? 'check-circle' : 'close-circle'} className="size-4" />
       {pass ? 'Pass' : 'Fail'}
     </span>

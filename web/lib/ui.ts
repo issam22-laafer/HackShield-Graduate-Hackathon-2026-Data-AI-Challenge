@@ -9,10 +9,10 @@ export function button(variant: Variant = 'primary', size: 'md' | 'sm' = 'md') {
   const height = size === 'sm' ? 'h-10' : 'h-11';
   return cx(
     base,
-    variant === 'primary' && `${height} bg-ink px-[18px] text-paper hover:bg-[#2a2d33]`,
-    variant === 'secondary' && `${height} border border-rule-strong bg-surface px-[18px] text-ink hover:border-ink`,
+    variant === 'primary' && `${height} bg-ink px-4 text-paper hover:bg-white`,
+    variant === 'secondary' && `${height} border border-rule-strong bg-surface px-4 text-ink hover:border-ink-3 hover:bg-surface-2`,
     variant === 'ghost' && 'min-h-11 text-ink underline-offset-4 hover:underline',
-    variant === 'icon' && 'size-11 border border-rule-strong bg-surface text-ink hover:border-ink',
+    variant === 'icon' && 'size-11 border border-rule-strong bg-surface text-ink hover:border-ink-3 hover:bg-surface-2',
   );
 }
 

@@ -4,11 +4,11 @@ import type { Evidence } from '../types';
 /** Anchor target for evidence chips: id is the evidence ID, focusable so a chip can move focus here. */
 export function EvidenceCard({ e, decision, signal }: { e: Evidence; decision: boolean; signal: boolean }) {
   return (
-    <li id={e.evidence_id} tabIndex={-1} className="flex flex-col gap-2 rounded-lg border border-rule bg-surface p-4 scroll-mt-24">
+    <li id={e.evidence_id} tabIndex={-1} className="flex scroll-mt-24 flex-col gap-2 bg-surface p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-mono text-mono-sm">{e.evidence_id}</span>
-        {decision && <span className="rounded-sm border border-ink px-1.5 text-mono-sm font-normal text-ink">Decision</span>}
-        {signal && <span className="rounded-sm bg-fraud-soft px-1.5 text-mono-sm font-normal text-fraud">Signal</span>}
+        {decision && <span className="inline-flex items-center gap-1.5 text-small text-ink-2"><span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />Decision</span>}
+        {signal && <span className="inline-flex items-center gap-1.5 text-small text-ink-2"><span aria-hidden="true" className="size-1.5 rounded-full bg-fraud" />Signal</span>}
       </div>
       <h3 className="text-h3">{e.label || e.evidence_id}</h3>
       <p className="flex items-center gap-1.5 font-mono text-mono-sm font-normal text-ink-3">

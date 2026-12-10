@@ -55,7 +55,7 @@ export default async function ClaimPage({ params }: PageProps<'/claims/[id]'>) {
         <ClaimPager prev={claims[i - 1]?.claim_id} next={claims[i + 1]?.claim_id} />
       </header>
 
-      <dl className="mt-8 grid grid-cols-2 overflow-hidden rounded-lg border border-rule bg-surface lg:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 overflow-hidden rounded-xl border border-rule bg-surface lg:grid-cols-4">
         {cells.map((c, n) => (
           <div key={c.k} className={cx('flex flex-col items-start gap-3 p-4 md:p-6', n % 2 === 1 && 'border-l border-rule', n > 1 && 'border-t border-rule lg:border-t-0', n === 2 && 'lg:border-l')}>
             <dt className="text-small text-ink-2">{c.k}</dt>
@@ -83,9 +83,9 @@ export default async function ClaimPage({ params }: PageProps<'/claims/[id]'>) {
           {a.fraud_signals.length > 0 && (
             <section aria-labelledby="signals" className="flex flex-col gap-3">
               <h2 id="signals" className="text-h3">Fraud signals</h2>
-              <ul className="flex flex-col gap-3">
+              <ul className="divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-surface">
                 {a.fraud_signals.map((s) => (
-                  <li key={s.label} className="flex flex-col gap-2 rounded-lg border border-l-[3px] border-rule border-l-fraud bg-surface p-4">
+                  <li key={s.label} className="flex flex-col gap-2 p-4">
                     <p className="flex items-center gap-2 font-semibold"><Icon name="shield-warning" className="size-5 text-fraud" />{s.label}</p>
                     <p className="text-ink-2">{s.detail}</p>
                     <div className="flex flex-wrap gap-2">{s.evidence_ids.map(chip)}</div>
@@ -99,7 +99,7 @@ export default async function ClaimPage({ params }: PageProps<'/claims/[id]'>) {
 
         <aside aria-labelledby="evidence" className="flex flex-col gap-3 self-start lg:sticky lg:top-[88px] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100svh-104px)] lg:overflow-y-auto">
           <h2 id="evidence" className="text-h3">Evidence <span className="font-mono text-mono-sm font-normal text-ink-3">{a.evidence.length}</span></h2>
-          <ol className="flex flex-col gap-3">
+          <ol className="divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-surface">
             {a.evidence.map((e) => (
               <EvidenceCard key={e.evidence_id} e={e} decision={cited.has(e.evidence_id)} signal={signalIds.has(e.evidence_id)} />
             ))}

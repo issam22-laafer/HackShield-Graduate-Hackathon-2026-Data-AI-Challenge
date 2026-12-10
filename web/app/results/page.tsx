@@ -64,7 +64,7 @@ export default async function ResultsPage() {
       <section aria-labelledby="cases-title" className="wrap py-16 md:py-24">
         <h2 id="cases-title" className="text-h2">Each case, each check</h2>
         <p className="mt-3 mb-8 text-ink-2">Under Python {ev.python}. Payout is checked only where a payout is expected.</p>
-        <div className="relative overflow-x-auto rounded-lg border border-rule bg-surface">
+        <div className="relative overflow-x-auto rounded-xl border border-rule bg-surface">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead className="bg-surface-2 text-small text-ink-2">
               <tr>
@@ -89,7 +89,7 @@ export default async function ResultsPage() {
       <section aria-labelledby="pert-title" className="wrap pb-16 md:pb-24">
         <h2 id="pert-title" className="text-h2">Edge cases derived from the first claim</h2>
         <p className="mt-3 mb-8 max-w-[68ch] text-ink-2">Each case changes one thing about CLM-SYN-001 and checks the arbiter routes it with no payout.</p>
-        <div className="relative overflow-x-auto rounded-lg border border-rule bg-surface">
+        <div className="relative overflow-x-auto rounded-xl border border-rule bg-surface">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead className="bg-surface-2 text-small text-ink-2">
               <tr>

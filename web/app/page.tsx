@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { Icon } from '@/components/ui/Icon';
 import { Eyebrow } from '@/components/ui/Pills';
 import { Terminal } from '@/components/ui/Terminal';
-import { Receipt } from '@/components/sections/Receipt';
+import { ProductFrame } from '@/components/sections/ProductFrame';
 import { RouteLanes } from '@/components/sections/RouteLanes';
 import { Statement } from '@/components/sections/Statement';
 import { arrowNudge, button, cx } from '@/lib/ui';
 
 const FACTS = [
-  { value: '4 of 4', label: 'correct' },
+  { value: '4/4', label: 'regression decisions correct' },
   { value: '1.8 ms', label: 'mean analysis time' },
   { value: '0', label: 'uncited decisions' },
 ];
@@ -30,15 +30,15 @@ const COMMANDS = [
 export default function Home() {
   return (
     <>
-      <section aria-labelledby="hero-title" className="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-6">
-        <div className="flex flex-col gap-6 fade-up lg:col-span-7 lg:pr-12">
+      <section aria-labelledby="hero-title" className="hero-light">
+        <div className="wrap flex flex-col gap-6 pt-20 md:pt-28 fade-up">
           <Eyebrow>Synthetic auto claims · FastAPI + LangGraph</Eyebrow>
-          <h1 id="hero-title" className="text-display">Auto claim triage that cites every decision</h1>
-          <p className="max-w-[60ch] text-lede text-ink-2">
+          <h1 id="hero-title" className="max-w-[16ch] text-display text-balance">Auto claim triage that cites every decision</h1>
+          <p className="max-w-[60ch] text-lede text-ink-2 text-pretty">
             VeriClaim reads the claim form, the repair estimate and the policy, then pays, excludes or routes each claim to a
             reviewer. Every reason links to the line it came from.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link href="/claims" className={button('primary')}>
               Open the claims queue <Icon name="arrow-right" className={cx('size-5', arrowNudge)} />
             </Link>
@@ -46,17 +46,17 @@ export default function Home() {
               See how it decides
             </Link>
           </div>
-          <dl className="mt-4 flex flex-wrap divide-x divide-rule border-t border-rule pt-6">
+          <dl className="mt-2 flex flex-wrap gap-x-8 gap-y-3">
             {FACTS.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse gap-1 px-6 first:pl-0">
+              <div key={f.label} className="flex flex-row-reverse items-baseline justify-end gap-2">
                 <dt className="text-small text-ink-3">{f.label}</dt>
-                <dd className="font-mono text-[1.5rem] font-semibold">{f.value}</dd>
+                <dd className="font-mono font-medium text-ink">{f.value}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="lg:col-span-5">
-          <Receipt />
+        <div className="wrap mt-16 fade-up [animation-delay:80ms] md:mt-20">
+          <ProductFrame />
         </div>
       </section>
 

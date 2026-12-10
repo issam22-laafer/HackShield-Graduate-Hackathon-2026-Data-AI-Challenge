@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Icon } from '@/components/ui/Icon';
+import { Kbd } from '@/components/ui/Kbd';
 import { button } from '@/lib/ui';
 
 const href = (id: string) => `/claims/${encodeURIComponent(id)}`;
@@ -24,7 +25,11 @@ export function ClaimPager({ prev, next }: { prev?: string; next?: string }) {
   }, [prev, next, router]);
 
   return (
-    <nav aria-label="Other claims" className="flex gap-2">
+    <nav aria-label="Other claims" className="flex items-center gap-2">
+      <span aria-hidden="true" className="mr-2 hidden items-center gap-1.5 text-small text-ink-3 lg:flex">
+        <Kbd>←</Kbd>
+        <Kbd>→</Kbd>
+      </span>
       {prev ? (
         <Link href={href(prev)} className={button('icon')} aria-label={`Previous claim, ${prev}`} title={`${prev} (←)`}>
           <Icon name="alt-arrow-left" />

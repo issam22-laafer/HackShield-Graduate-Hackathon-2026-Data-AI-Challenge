@@ -1,23 +1,23 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { IconSprite } from '@/components/ui/Icon';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import './globals.css';
 
-const sans = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap', variable: '--font-schibsted' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-plex-mono' });
+const sans = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-geist' });
+const mono = Geist_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-geist-mono' });
 
 export const metadata: Metadata = {
   title: { default: 'VeriClaim · Auto claim triage that cites every decision', template: '%s · VeriClaim' },
   description:
     'VeriClaim reads the claim form, the repair estimate and the policy, then pays, excludes or routes each auto claim to a reviewer, with every reason linked to its source.',
   icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%2315171B' fill-rule='evenodd' d='M0 0h14v14H0zM3.2 7.4l1.1-1.1 1.8 1.8 3.6-3.6 1.1 1.1-4.7 4.7z'/%3E%3C/svg%3E",
+    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%238EAEE0' fill-rule='evenodd' d='M0 0h14v14H0zM3.2 7.4l1.1-1.1 1.8 1.8 3.6-3.6 1.1 1.1-4.7 4.7z'/%3E%3C/svg%3E",
   },
 };
 
-export const viewport: Viewport = { themeColor: '#F6F4EF' };
+export const viewport: Viewport = { themeColor: '#08090A', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

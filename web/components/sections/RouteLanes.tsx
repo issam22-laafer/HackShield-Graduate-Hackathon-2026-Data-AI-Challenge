@@ -5,26 +5,26 @@ import { arrowNudge, cx } from '@/lib/ui';
 import type { Route } from '@/features/claims/types';
 
 // Where the bundled claims land (ARCHITECTURE.md, "Parcours de démonstration"; titles from contracts/demo/claims.json).
-const LANES: { route: Route; border: string; body: string; claims: { id: string; title: string }[] }[] = [
+const LANES: { route: Route; body: string; claims: { id: string; title: string }[] }[] = [
   {
-    route: 'automatic', border: 'border-t-auto', body: 'Pay or exclude by rule.',
+    route: 'automatic', body: 'Pay or exclude by rule.',
     claims: [{ id: 'CLM-SYN-001', title: 'Parking collision' }, { id: 'CLM-SYN-004', title: 'Mechanical failure' }],
   },
   {
-    route: 'human_review', border: 'border-t-human', body: 'Evidence is missing, so a handler decides.',
+    route: 'human_review', body: 'Evidence is missing, so a handler decides.',
     claims: [{ id: 'CLM-SYN-002', title: 'Missing repair estimate' }, { id: 'CLM-DEMO-001', title: "Choc lateral gauche lors d'une manoeuvre de stationnement." }],
   },
   {
-    route: 'fraud_review', border: 'border-t-fraud', body: 'The documents contradict each other.',
+    route: 'fraud_review', body: 'The documents contradict each other.',
     claims: [{ id: 'CLM-SYN-003', title: 'Conflicting repair estimate' }],
   },
 ];
 
 export function RouteLanes() {
   return (
-    <ul className="grid gap-4 lg:grid-cols-3">
+    <ul className="grid divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-surface lg:grid-cols-3 lg:divide-x lg:divide-y-0">
       {LANES.map((l) => (
-        <li key={l.route} className={cx('flex min-w-0 flex-col gap-3 rounded-lg border border-t-4 border-rule bg-surface p-6', l.border)}>
+        <li key={l.route} className="flex min-w-0 flex-col gap-3 p-6">
           <div className="flex items-center justify-between gap-3">
             <RoutePill route={l.route} />
             <span className="font-mono text-mono-sm text-ink-3">{l.claims.length} {l.claims.length === 1 ? 'claim' : 'claims'}</span>

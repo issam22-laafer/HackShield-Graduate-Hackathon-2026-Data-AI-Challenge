@@ -10,12 +10,12 @@ const href = (id: string) => `/claims/${encodeURIComponent(id)}`;
 const payout = (n: number | null) => (n === null ? <span className="text-ink-3">—</span> : eur(n));
 
 export function ClaimsTable({ queue }: { queue: QueueItem[] }) {
-  if (!queue.length) return <p className="rounded-lg border border-rule bg-surface p-6 text-ink-2">No claims returned by the engine.</p>;
+  if (!queue.length) return <p className="rounded-xl border border-rule bg-surface p-6 text-ink-2">No claims returned by the engine.</p>;
 
   return (
     <>
       {/* md and up: a real table; the ID cell holds the one link per row, stretched over the whole row */}
-      <div className="relative hidden overflow-x-auto rounded-lg border border-rule bg-surface md:block">
+      <div className="relative hidden overflow-x-auto rounded-xl border border-rule bg-surface md:block">
         <table className="w-full border-collapse text-left">
           <thead className="bg-surface-2 text-small font-medium text-ink-2">
             <tr>
@@ -49,9 +49,9 @@ export function ClaimsTable({ queue }: { queue: QueueItem[] }) {
       </div>
 
       {/* below md: one stacked card per claim */}
-      <ul className="flex flex-col gap-3 md:hidden">
+      <ul className="divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-surface md:hidden">
         {queue.map(({ claim_id, title, analysis: a }) => (
-          <li key={claim_id} className="group relative flex flex-col gap-3 rounded-lg border border-rule bg-surface p-4 transition-colors duration-150 ease-quiet hover:bg-surface-2">
+          <li key={claim_id} className="group relative flex flex-col gap-3 p-4 transition-colors duration-150 ease-quiet hover:bg-surface-2">
             <div className="flex items-center justify-between">
               <Link href={href(claim_id)} className="font-mono text-mono-sm after:absolute after:inset-0">{claim_id}</Link>
               <Icon name="arrow-right" className={cx('size-5 text-ink-3', arrowNudge)} />

@@ -100,7 +100,7 @@ export function PhotoCheck({ claimId }: { claimId: string }) {
       {state.kind === 'done' && (
         <div className="flex flex-col gap-4">
           <div
-            className="relative w-full overflow-hidden rounded-lg border border-rule bg-surface-2"
+            className="relative w-full overflow-hidden rounded-xl border border-rule bg-surface-2"
             style={{ aspectRatio: `${state.result.image.width} / ${state.result.image.height}` }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- a local blob URL, nothing for next/image to optimise */}
@@ -117,7 +117,7 @@ export function PhotoCheck({ claimId }: { claimId: string }) {
                   className={cx('absolute border-solid', low ? 'border-human' : 'border-fraud', active === f.evidence_id ? 'border-4' : 'border-2')}
                   style={{ left: `${b[0] / 10}%`, top: `${b[1] / 10}%`, width: `${(b[2] - b[0]) / 10}%`, height: `${(b[3] - b[1]) / 10}%` }}
                 >
-                  <span className={cx('absolute -top-px -left-px -translate-y-full px-1.5 font-mono text-mono-sm text-white', low ? 'bg-human' : 'bg-fraud')}>
+                  <span className={cx('absolute -top-px -left-px -translate-y-full px-1.5 font-mono text-mono-sm text-paper', low ? 'bg-human' : 'bg-fraud')}>
                     #{n + 1} {f.attributes.damage_type} {f.confidence.toFixed(2)}
                   </span>
                 </div>
