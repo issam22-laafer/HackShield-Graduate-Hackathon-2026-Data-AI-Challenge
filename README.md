@@ -4,6 +4,12 @@ VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le sy
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
 
+## Démonstration VeriClaim
+
+Commencer par [l’installation de l’API](#executer-lapi-locale), puis consulter
+[le parcours de démonstration et les mesures](ARCHITECTURE.md#prototype-du-hackathon).
+Le frontend peut charger les cinq dossiers via `GET /api/claims`.
+
 ## Demarrage rapide
 
 1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
@@ -73,3 +79,67 @@ Une implementation locale est acceptable. Les services suivants sont facultatifs
 ## Licence des donnees
 
 Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+## Executer l'API locale
+
+Depuis la racine du depot, avec Python 3.10 ou plus recent :
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn vericlaim.api:app --reload
+```
+
+```sh
+curl http://127.0.0.1:8000/api/claims
+curl -X POST http://127.0.0.1:8000/api/claims/CLM-SYN-001/analyze
+curl -X POST http://127.0.0.1:8000/api/claims/CLM-DEMO-001/analyze
+```
+
+L'API charge les dossiers synthetiques. L'extraction valide l'EvidenceStore avant
+de le transmettre au graphe LangGraph. L'arbitre applique des regles deterministes
+aux preuves structurees. Le score de risque est un indicateur heuristique.
+Le moteur lit le devis texte fourni. L'analyse photo est un endpoint complementaire.
+Voir le [contrat API](contracts/claims-api.md) pour integrer le frontend.
+
+Pour vérifier les cinq dossiers, les citations, la franchise et les erreurs de vision :
+
+```sh
+python -m unittest discover -s tests
+```
+
+## Évaluation reproductible
+
+```sh
+python -m vericlaim.evaluate
+python -m vericlaim.evaluate --rounds 20 > results/evaluation.json
+```
+
+Le [rapport](results/evaluation.json) distingue les quatre cas publics et cinq
+perturbations dérivées du premier dossier. Il vérifie les décisions, le routage,
+les références et les clauses attendues. Ces tests de régression ne mesurent
+pas la généralisation à des dossiers indépendants. Le programme retourne un
+code non nul en cas d’échec. Après un tour de chauffe, chaque tour mesure cinq
+appels successifs à FastAPI en mémoire. La moyenne et le p95 portent sur les
+réponses HTTP 200, hors réseau et inférence.
+
+Pour chronométrer aussi une requête photo réelle après installation d’Ollama,
+exécuter `python -m vericlaim.evaluate --photo photo.jpg`. Le champ `vision`
+indique la durée de la requête et de l’inférence. Il vaut `null` si cette étape
+est omise. Une photo sans annotation permet uniquement de mesurer la latence.
+
+## Analyse photo locale
+
+Installer Ollama, demarrer son service local et telecharger le modele :
+```sh
+ollama pull gemma4:e4b
+```
+
+Avec l'API demarree, envoyer une photo synthetique ou une photo VehiDE conservee localement :
+```sh
+curl --fail-with-body -H 'Content-Type: image/jpeg' --data-binary @photo.jpg \
+  http://127.0.0.1:8000/api/claims/CLM-SYN-001/photo-analysis
+```
+
+L'API retourne les observations du modele comme preuves image, avec les zones
+estimees et la latence. Ces observations sont complementaires et le calcul de
+couverture conserve ses regles deterministes. Les scores sont donnes par le
+modele et ne sont pas calibres. La qualite de detection sur VehiDE reste a mesurer.

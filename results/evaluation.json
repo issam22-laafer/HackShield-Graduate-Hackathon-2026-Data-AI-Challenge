@@ -1,0 +1,51 @@
+{
+  "python": "3.14.0",
+  "development_cases": {
+    "CLM-SYN-001": {
+      "identity": true,
+      "decision": true,
+      "route": true,
+      "references": true,
+      "clauses": true,
+      "payout": true
+    },
+    "CLM-SYN-002": {
+      "identity": true,
+      "decision": true,
+      "route": true,
+      "references": true,
+      "clauses": true
+    },
+    "CLM-SYN-003": {
+      "identity": true,
+      "decision": true,
+      "route": true,
+      "references": true,
+      "clauses": true
+    },
+    "CLM-SYN-004": {
+      "identity": true,
+      "decision": true,
+      "route": true,
+      "references": true,
+      "clauses": true
+    }
+  },
+  "decision_accuracy": 1,
+  "routing_accuracy": 1,
+  "perturbations": {
+    "no_attachments": true,
+    "missing_file": true,
+    "unknown_policy": true,
+    "amount_conflict": true,
+    "date_conflict": true
+  },
+  "sequential_in_process_api": {
+    "requests": 100,
+    "failures": 0,
+    "mean_ms": 1.809,
+    "p95_ms": 3.973
+  },
+  "vision": null,
+  "passed": true
+}
