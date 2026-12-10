@@ -1,0 +1,7 @@
+fastapi==0.120.1
+jsonschema==4.25.1
+langgraph==1.0.1
+uvicorn==0.38.0
+
+Pillow==12.0.0
+httpx==0.28.1
