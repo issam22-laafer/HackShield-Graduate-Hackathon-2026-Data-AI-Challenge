@@ -1,0 +1,20 @@
+{
+  "claims": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "title": "Parking collision"
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "title": "Missing repair estimate"
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "title": "Conflicting repair estimate"
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "title": "Mechanical failure"
+    }
+  ]
+}

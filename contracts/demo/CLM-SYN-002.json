@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "decision": "undetermined",
+  "route": "human_review",
+  "eligible_amount_eur": null,
+  "fraud_score": null,
+  "fraud_signals": [],
+  "explanation": "A repair estimate is missing. A reviewer needs the estimate to assess the claim.",
+  "citations": [
+    "ev-attachments",
+    "ev-clause-c03"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-attachments",
+      "label": "Submitted attachments",
+      "source_ref": "claims.json#CLM-SYN-002",
+      "excerpt": "../sample-claim/damage-front-bumper.svg"
+    },
+    {
+      "evidence_id": "ev-clause-c03",
+      "label": "C-03 · Evidence requirement",
+      "source_ref": "auto-policy-synthetic.md",
+      "excerpt": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+    }
+  ]
+}

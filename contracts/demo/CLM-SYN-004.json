@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "decision": "not_covered",
+  "route": "automatic",
+  "eligible_amount_eur": null,
+  "fraud_score": 0.05,
+  "fraud_signals": [],
+  "explanation": "The policy excludes mechanical failure without an insured collision.",
+  "citations": [
+    "ev-incident-type",
+    "ev-clause-c02"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-incident-type",
+      "label": "Declared incident",
+      "source_ref": "claims.json#CLM-SYN-004",
+      "excerpt": "Engine failure without a collision."
+    },
+    {
+      "evidence_id": "ev-clause-c02",
+      "label": "C-02 · Mechanical failure",
+      "source_ref": "auto-policy-synthetic.md",
+      "excerpt": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage."
+    }
+  ]
+}

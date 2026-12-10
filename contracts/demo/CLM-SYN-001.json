@@ -1,0 +1,41 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "eligible_amount_eur": 1550,
+  "fraud_score": 0.12,
+  "fraud_signals": [],
+  "explanation": "The €1,850 repair estimate is eligible. The policy applies a €300 deductible.",
+  "citations": [
+    "ev-estimate-amount",
+    "ev-deductible",
+    "ev-clause-c01",
+    "ev-clause-c05"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-estimate-amount",
+      "label": "Repair estimate amount",
+      "source_ref": "repair-estimate.txt",
+      "excerpt": "Montant total TTC: 1850 EUR"
+    },
+    {
+      "evidence_id": "ev-deductible",
+      "label": "Policy deductible",
+      "source_ref": "policies.json#POL-SYN-AUTO-001",
+      "excerpt": "deductible_eur: 300"
+    },
+    {
+      "evidence_id": "ev-clause-c01",
+      "label": "C-01 · Collision damage",
+      "source_ref": "auto-policy-synthetic.md",
+      "excerpt": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+    },
+    {
+      "evidence_id": "ev-clause-c05",
+      "label": "C-05 · Deductible",
+      "source_ref": "auto-policy-synthetic.md",
+      "excerpt": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+    }
+  ]
+}

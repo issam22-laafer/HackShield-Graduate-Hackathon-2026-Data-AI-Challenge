@@ -1,0 +1,72 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "eligible_amount_eur": null,
+  "fraud_score": 0.86,
+  "fraud_signals": [
+    {
+      "label": "Amount discrepancy",
+      "detail": "The claim reports €9,800 and the estimate states €1,850.",
+      "evidence_ids": [
+        "ev-claimed-amount",
+        "ev-estimate-amount"
+      ]
+    },
+    {
+      "label": "Date discrepancy",
+      "detail": "The estimate predates the reported incident.",
+      "evidence_ids": [
+        "ev-incident-date",
+        "ev-estimate-date"
+      ]
+    }
+  ],
+  "explanation": "The submitted estimate predates the reported collision and its amount differs from the claimed amount.",
+  "citations": [
+    "ev-claimed-amount",
+    "ev-estimate-amount",
+    "ev-incident-date",
+    "ev-estimate-date",
+    "ev-clause-c01",
+    "ev-clause-c04"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-claimed-amount",
+      "label": "Claimed amount",
+      "source_ref": "claims.json#CLM-SYN-003",
+      "excerpt": "estimated_amount_eur: 9800"
+    },
+    {
+      "evidence_id": "ev-estimate-amount",
+      "label": "Repair estimate amount",
+      "source_ref": "repair-estimate.txt",
+      "excerpt": "Montant total TTC: 1850 EUR"
+    },
+    {
+      "evidence_id": "ev-incident-date",
+      "label": "Declared incident date",
+      "source_ref": "claims.json#CLM-SYN-003",
+      "excerpt": "2026-11-25"
+    },
+    {
+      "evidence_id": "ev-estimate-date",
+      "label": "Repair estimate date",
+      "source_ref": "repair-estimate.txt",
+      "excerpt": "Date du devis: 2026-11-18"
+    },
+    {
+      "evidence_id": "ev-clause-c01",
+      "label": "C-01 · Collision damage",
+      "source_ref": "auto-policy-synthetic.md",
+      "excerpt": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+    },
+    {
+      "evidence_id": "ev-clause-c04",
+      "label": "C-04 · Fraud review",
+      "source_ref": "auto-policy-synthetic.md",
+      "excerpt": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud."
+    }
+  ]
+}
