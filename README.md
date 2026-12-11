@@ -102,6 +102,18 @@ aux preuves structurees. Le score de risque est un indicateur heuristique.
 Le moteur lit le devis texte fourni. L'analyse photo est un endpoint complementaire.
 Voir le [contrat API](contracts/claims-api.md) pour integrer le frontend.
 
+Dans un second terminal, lancer l’interface avec l’API locale sur le port 8000.
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+Ouvrir `http://localhost:3000/claims/CLM-SYN-001`. Le volet de preuves
+affiche le formulaire, le devis et les clauses citées. Après un envoi dans
+« Photo check », il affiche aussi les observations photo associées à cet envoi.
+
 Pour vérifier les cinq dossiers, les citations, la franchise et les erreurs de vision :
 
 ```sh
@@ -123,21 +135,24 @@ code non nul en cas d’échec. Après un tour de chauffe, chaque tour mesure ci
 appels successifs à FastAPI en mémoire. La moyenne et le p95 portent sur les
 réponses HTTP 200, hors réseau et inférence.
 
-Pour chronométrer aussi une requête photo réelle après installation d’Ollama,
+Pour chronométrer aussi une requête photo réelle après configuration du modèle local,
 exécuter `python -m vericlaim.evaluate --photo photo.jpg`. Le champ `vision`
 indique la durée de la requête et de l’inférence. Il vaut `null` si cette étape
 est omise. Une photo sans annotation permet uniquement de mesurer la latence.
 
 ## Analyse photo locale
 
-La route actuelle utilise Gemma 4 via Ollama. Le modèle retenu pour la démo
-est VehiDE YOLOv8-seg. Voir le [plan d’intégration](ARCHITECTURE.md#plan-dintégration-de-la-vision-pour-la-démo)
-et le [benchmark de sélection](data/vehide/README.md#benchmark-de-localisation-sur-200-photos).
+La route utilise VehiDE YOLOv8-seg sur CPU par défaut. Dans le même
+environnement Python que l’API, installer les dépendances optionnelles :
 
-Installer Ollama, demarrer son service local et telecharger le modele :
 ```sh
-ollama pull gemma4:e4b
+python -m pip install -r requirements-vision.txt
 ```
+
+Placer le checkpoint `best.pt` du [projet VehiDE YOLOv8-seg](https://github.com/Phuong6fois7/automatic-car-damage-detection-ml2)
+dans `data/vehide/models/vehide-yolov8-best.pt`, ou indiquer un chemin
+avec `VERICLAIM_VISION_CHECKPOINT`. Le [benchmark de sélection](data/vehide/README.md#benchmark-de-localisation-sur-200-photos)
+présente les résultats du modèle.
 
 Avec l'API demarree, envoyer une photo synthetique ou une photo VehiDE conservee localement :
 ```sh
@@ -150,3 +165,8 @@ estimees et la latence. Ces observations sont complementaires et le calcul de
 couverture conserve ses regles deterministes. Les scores sont donnes par le
 modele et ne sont pas calibres. Le [guide VehiDE](data/vehide/README.md)
 explique aussi comment générer la galerie et évaluer une sélection de photos.
+
+Pour utiliser Gemma, démarrer Ollama, télécharger le modèle avec
+`ollama pull gemma4:e4b` et lancer l’API avec
+`VERICLAIM_VISION_BACKEND=ollama`. `VERICLAIM_VISION_MODEL` permet de
+choisir un autre modèle Ollama.

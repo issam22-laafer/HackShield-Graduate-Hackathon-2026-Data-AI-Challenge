@@ -21,7 +21,10 @@ Ouvrir les citations pour comparer le formulaire, le devis et la clause appliqu�
 3. LangGraph exécute un unique nœud de décision. La fonction `decide` reçoit uniquement l’EvidenceStore. Les règles sélectionnent les clauses par identifiant, contrôlent les dates et calculent la franchise. Une référence absente interrompt la production du résultat.
 4. Le frontend affiche la décision, le routage et les extraits cités. Un écart de montant et un devis antérieur au sinistre ajoutent chacun 0,5 à l’indicateur de risque. Cette heuristique peut signaler une simple erreur de saisie.
 
-La route photo appelle Gemma 4 via Ollama sur demande. Elle vérifie la structure et les coordonnées des observations avant affichage. Le flux principal fonctionne sans serveur d’inférence. Les observations photo restent indépendantes de la décision. Les fichiers SVG du kit servent d’illustrations.
+La route photo utilise VehiDE YOLOv8-seg sur CPU par défaut, avec Gemma 4 via
+Ollama disponible en option. Elle valide les observations avant de les
+renvoyer au frontend. La décision de couverture fonctionne sans serveur
+d’inférence et indépendamment des observations photo.
 
 ## Plan d’intégration de la vision pour la démo
 
@@ -30,14 +33,16 @@ La route photo appelle Gemma 4 via Ollama sur demande. Elle vérifie la structur
 et un seuil de confiance de 0,25. Le modèle a obtenu le meilleur F1 observé
 sur les 200 photos et la latence CPU la plus faible des sept modèles.
 Le [benchmark et ses limites](data/vehide/README.md#benchmark-de-localisation-sur-200-photos)
-détaillent ce choix. L’intégration dans l’API reste à faire.
+détaillent ce choix.
 
-1. **Brancher le détecteur dans l’API.** Ajouter un adaptateur Ultralytics
-   avec des dépendances de vision optionnelles et un chemin de checkpoint
-   configurable. Charger le modèle une fois par processus sur CPU. Utiliser
-   YOLOv8-seg comme détecteur par défaut de la démo et garder Ollama
-   sélectionnable pour les essais. Renvoyer le `503 vision_unavailable`
-   prévu au contrat si le modèle sélectionné est indisponible.
+Un essai local via FastAPI TestClient a vérifié une détection, une réponse
+vide et l’orientation EXIF. Sur la photo avec détection, le premier appel
+a pris 4,76 s et les cinq suivants 73 ms en moyenne, hors transport réseau.
+
+1. **Détecteur intégré dans l’API.** L’adaptateur Ultralytics charge le
+   checkpoint configurable une fois par processus, à la première demande.
+   Une erreur du modèle sélectionné renvoie le `503 vision_unavailable`
+   prévu au contrat.
 2. **Convertir les détections en preuves photo.** Réutiliser la validation
    JPEG/PNG et la correction d’orientation. Convertir les rectangles en
    coordonnées 0–1000 relatives à la photo redressée et conserver la
